@@ -1,0 +1,247 @@
+<%- include('../layouts/header', { title }) %>
+
+<main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+
+  <!-- HERO -->
+  <section class="grid lg:grid-cols-[1.25fr,0.75fr] gap-6 items-stretch">
+    <div class="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 px-10 py-12 text-white shadow-2xl border border-white/10">
+      <div class="absolute -top-24 -right-10 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl"></div>
+      <div class="absolute -bottom-20 left-0 h-72 w-72 rounded-full bg-violet-400/20 blur-3xl"></div>
+
+      <div class="relative max-w-2xl space-y-6">
+        <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.3em]">
+          Đồ án môn Lập trình mã nguồn mở
+        </span>
+
+        <h1 class="text-4xl md:text-6xl font-black leading-tight">
+          Quản lý deadline
+          <span class="block text-cyan-400">rõ ràng, hiệu quả</span>
+        </h1>
+
+        <p class="text-slate-300 text-base md:text-lg leading-7">
+          Hiển thị công việc theo hạn chót và mức độ ưu tiên, hỗ trợ CRUD và kiểm thử API bằng Postman.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="/deadlines/new"
+             class="px-6 py-3 bg-white text-slate-900 rounded-2xl font-semibold shadow-lg hover:scale-105 transition">
+            Tạo công việc
+          </a>
+
+          <a href="/api/deadlines" target="_blank"
+             class="px-6 py-3 border border-white/30 rounded-2xl font-semibold hover:bg-white/10 transition">
+            Xem API JSON
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-[36px] border border-slate-200 bg-white shadow-sm p-8 flex flex-col justify-center">
+      <h2 class="text-2xl font-bold text-slate-900">Thống kê nhanh</h2>
+
+      <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+        <div class="rounded-2xl bg-slate-50 p-4">
+          <p class="text-slate-500">Quá hạn</p>
+          <p class="mt-2 text-3xl font-black text-rose-600"><%= summary.overdue %></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 p-4">
+          <p class="text-slate-500">Ưu tiên cao</p>
+          <p class="mt-2 text-3xl font-black text-slate-900"><%= summary.highPriority %></p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-sm leading-6 text-slate-500">
+        Ứng dụng quản lý deadline với giao diện trực quan, CRUD đầy đủ và API kiểm thử bằng Postman.
+      </p>
+
+      <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+        <div class="rounded-2xl bg-slate-50 p-4">
+          <p class="text-xs text-slate-400">Tổng</p>
+          <p class="mt-2 text-2xl font-black"><%= summary.total %></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 p-4">
+          <p class="text-xs text-slate-400">Đang làm</p>
+          <p class="mt-2 text-2xl font-black"><%= summary.in_progress %></p>
+        </div>
+
+        <div class="rounded-2xl bg-slate-50 p-4">
+          <p class="text-xs text-slate-400">Hoàn thành</p>
+          <p class="mt-2 text-2xl font-black"><%= summary.completed %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="grid md:grid-cols-2 xl:grid-cols-6 gap-4">
+    <div class="xl:col-span-1 bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Tổng</p>
+      <h2 class="text-4xl font-black mt-3"><%= summary.total %></h2>
+    </div>
+
+    <div class="xl:col-span-1 bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Chờ xử lý</p>
+      <h2 class="text-4xl font-black mt-3"><%= summary.pending %></h2>
+    </div>
+
+    <div class="xl:col-span-1 bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Đang làm</p>
+      <h2 class="text-4xl font-black mt-3"><%= summary.in_progress %></h2>
+    </div>
+
+    <div class="xl:col-span-1 bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Hoàn thành</p>
+      <h2 class="text-4xl font-black mt-3"><%= summary.completed %></h2>
+    </div>
+
+    <div class="xl:col-span-2 bg-white rounded-3xl p-5 shadow-sm border border-slate-200">
+      <p class="text-sm text-slate-500">Tiến độ</p>
+      <% const percent = summary.total ? Math.round((summary.completed / summary.total) * 100) : 0; %>
+      <div class="mt-4 h-3 rounded-full bg-slate-100 overflow-hidden">
+        <div class="h-full bg-slate-900" style="width: <%= percent %>%"></div>
+      </div>
+      <p class="mt-3 text-sm text-slate-600">Đã hoàn thành <span class="font-bold text-slate-900"><%= percent %>%</span></p>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="grid xl:grid-cols-[1fr,0.28fr] gap-6 items-start">
+    <div class="bg-white rounded-[32px] p-6 shadow-sm border border-slate-200">
+      <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between mb-6">
+        <div>
+          <h2 class="text-3xl font-black text-slate-900">Danh sách deadline</h2>
+          <p class="text-slate-500 mt-2">
+            Sắp xếp theo hạn chót và mức độ ưu tiên. Hiện có <%= deadlines.length %>/<%= summary.total %> mục đang được hiển thị.
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <a href="/deadlines/new" class="px-5 py-3 rounded-2xl bg-slate-900 text-white font-semibold">Thêm mới</a>
+          <a href="/api/deadlines" target="_blank" class="px-5 py-3 rounded-2xl border border-slate-300 font-semibold">Xem API JSON</a>
+        </div>
+      </div>
+
+      <form method="GET" action="/" class="grid lg:grid-cols-[1.2fr,0.8fr,0.8fr,auto] gap-3 mb-6">
+        <input type="text" name="q" value="<%= filters.q %>" placeholder="Tìm theo tiêu đề hoặc mô tả..." class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-slate-500">
+
+        <select name="status" class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-slate-500">
+          <option value="">Tất cả trạng thái</option>
+          <option value="pending" <%= filters.status === 'pending' ? 'selected' : '' %>>Chờ xử lý</option>
+          <option value="in_progress" <%= filters.status === 'in_progress' ? 'selected' : '' %>>Đang làm</option>
+          <option value="completed" <%= filters.status === 'completed' ? 'selected' : '' %>>Hoàn thành</option>
+        </select>
+
+        <select name="priority" class="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:border-slate-500">
+          <option value="">Tất cả ưu tiên</option>
+          <option value="high" <%= filters.priority === 'high' ? 'selected' : '' %>>Cao</option>
+          <option value="medium" <%= filters.priority === 'medium' ? 'selected' : '' %>>Trung bình</option>
+          <option value="low" <%= filters.priority === 'low' ? 'selected' : '' %>>Thấp</option>
+        </select>
+
+        <div class="flex gap-3">
+          <button class="rounded-2xl bg-slate-900 px-5 py-3 text-white font-semibold">Lọc</button>
+          <a href="/" class="rounded-2xl border border-slate-300 px-5 py-3 font-semibold">Đặt lại</a>
+        </div>
+      </form>
+
+      <div class="space-y-4">
+        <% if (!deadlines.length) { %>
+          <div class="max-w-3xl mx-auto rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-7 text-center">
+            <h3 class="text-xl font-bold text-slate-900">Chưa có công việc phù hợp</h3>
+            <p class="mt-2 text-slate-500">Hãy thay đổi bộ lọc hoặc thêm deadline mới để tiếp tục.</p>
+          </div>
+        <% } %>
+
+        <% deadlines.forEach(item => { %>
+          <article class="rounded-3xl border border-slate-200 p-5 hover:shadow-md transition bg-slate-50/50">
+            <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 class="text-2xl font-bold text-slate-900"><%= item.title %></h3>
+                  <span class="inline-flex rounded-full px-3 py-1 text-xs font-bold <%= item.priorityMeta.className %>"><%= item.priorityMeta.label %></span>
+                  <span class="inline-flex rounded-full px-3 py-1 text-xs font-bold <%= item.statusMeta.className %>"><%= item.statusMeta.label %></span>
+                </div>
+
+                <p class="text-slate-600 max-w-3xl"><%= item.description || 'Chưa có mô tả cho công việc này.' %></p>
+
+                <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  <p><span class="font-semibold text-slate-900">Hạn chót:</span> <%= item.dueDateLabel %></p>
+                  <p class="<%= item.progressMeta.className %>"><span class="font-semibold">Tiến độ:</span> <%= item.progressMeta.label %></p>
+                  <p><span class="font-semibold text-slate-900">ID:</span> #<%= item.id %></p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 xl:justify-end">
+                <a href="/deadlines/<%= item.id %>" class="rounded-2xl border border-slate-300 bg-white px-4 py-3 font-semibold">Chi tiết</a>
+                <a href="/deadlines/<%= item.id %>/edit" class="rounded-2xl border border-slate-300 bg-white px-4 py-3 font-semibold">Chỉnh sửa</a>
+                <button type="button" class="delete-btn rounded-2xl bg-rose-600 px-4 py-3 font-semibold text-white" data-id="<%= item.id %>">Xóa</button>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+
+    <aside class="space-y-5">
+      <section class="bg-white rounded-[28px] p-5 shadow-sm border border-slate-200">
+        <h3 class="text-xl font-black text-slate-900">Sắp đến hạn</h3>
+        <div class="mt-4 space-y-3">
+          <% upcoming.forEach(item => { %>
+            <a href="/deadlines/<%= item.id %>" class="block rounded-2xl border border-slate-200 p-4 hover:bg-slate-50 transition">
+              <div class="flex items-center justify-between gap-3">
+                <h4 class="font-bold text-slate-900"><%= item.title %></h4>
+                <span class="text-xs font-bold rounded-full px-3 py-1 <%= item.priorityMeta.className %>"><%= item.priorityMeta.label %></span>
+              </div>
+              <p class="mt-2 text-sm text-slate-500"><%= item.dueDateLabel %> - <span class="<%= item.progressMeta.className %>"><%= item.progressMeta.label %></span></p>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-[28px] p-5 shadow-sm border border-slate-200">
+        <h3 class="text-xl font-black text-slate-900">API kiểm thử</h3>
+        <div class="mt-4 space-y-2 text-sm leading-6 text-slate-700">
+          <p><span class="font-bold">GET</span> /api/deadlines</p>
+          <p><span class="font-bold">GET</span> /api/deadlines/:id</p>
+          <p><span class="font-bold">POST</span> /api/deadlines</p>
+          <p><span class="font-bold">PUT</span> /api/deadlines/:id</p>
+          <p><span class="font-bold">DELETE</span> /api/deadlines/:id</p>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-slate-900 p-3 text-xs text-slate-100 overflow-auto">
+<pre>{
+  "title": "Hoàn thành báo cáo",
+  "description": "Kiểm tra giao diện và API",
+  "due_date": "2026-01-18",
+  "priority": "high",
+  "status": "pending"
+}</pre>
+        </div>
+      </section>
+    </aside>
+  </section>
+
+</main>
+
+<script>
+  document.querySelectorAll('.delete-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const id = button.dataset.id;
+      const accepted = window.confirm('Bạn có chắc chắn muốn xóa deadline này không?');
+      if (!accepted) return;
+
+      const response = await fetch(`/api/deadlines/${id}`, { method: 'DELETE' });
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message || 'Xóa thất bại');
+        return;
+      }
+
+      window.location.reload();
+    });
+  });
+</script>
+
+<%- include('../layouts/footer') %>

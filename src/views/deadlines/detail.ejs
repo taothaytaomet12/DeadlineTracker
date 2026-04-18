@@ -1,0 +1,72 @@
+<%- include('../layouts/header', { title }) %>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+  <section class="grid lg:grid-cols-[1fr,0.45fr] gap-6 items-start">
+    <div class="bg-white rounded-[32px] p-8 shadow-sm border border-slate-200">
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <span class="rounded-full px-3 py-1 text-xs font-bold <%= deadline.priorityMeta.className %>"><%= deadline.priorityMeta.label %></span>
+        <span class="rounded-full px-3 py-1 text-xs font-bold <%= deadline.statusMeta.className %>"><%= deadline.statusMeta.label %></span>
+      </div>
+      <h1 class="text-4xl font-black text-slate-900"><%= deadline.title %></h1>
+      <p class="mt-4 text-lg leading-8 text-slate-600"><%= deadline.description || 'Cong viec nay chua co mo ta chi tiet.' %></p>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-4">
+        <div class="rounded-3xl bg-slate-50 p-5">
+          <p class="text-sm text-slate-500">Han chot</p>
+          <p class="mt-2 text-2xl font-black text-slate-900"><%= deadline.dueDateLabel %></p>
+        </div>
+        <div class="rounded-3xl bg-slate-50 p-5">
+          <p class="text-sm text-slate-500">Tinh trang</p>
+          <p class="mt-2 text-2xl font-black <%= deadline.progressMeta.className %>"><%= deadline.progressMeta.label %></p>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/deadlines/<%= deadline.id %>/edit" class="rounded-2xl bg-slate-900 px-5 py-3 font-semibold text-white">Chinh sua</a>
+        <a href="/api/deadlines/<%= deadline.id %>" class="rounded-2xl border border-slate-300 px-5 py-3 font-semibold">Xem JSON</a>
+        <button id="deleteBtn" class="rounded-2xl bg-rose-600 px-5 py-3 font-semibold text-white">Xoa deadline</button>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <section class="bg-white rounded-[32px] p-6 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-slate-900">Thong tin ky thuat</h2>
+        <div class="mt-4 space-y-3 text-sm text-slate-700">
+          <p><span class="font-bold">ID:</span> #<%= deadline.id %></p>
+          <p><span class="font-bold">GET:</span> /api/deadlines/<%= deadline.id %></p>
+          <p><span class="font-bold">PUT:</span> /api/deadlines/<%= deadline.id %></p>
+          <p><span class="font-bold">DELETE:</span> /api/deadlines/<%= deadline.id %></p>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-[32px] p-6 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-slate-900">Goi y demo voi giang vien</h2>
+        <ul class="mt-4 space-y-3 text-sm leading-6 text-slate-600 list-disc pl-5">
+          <li>Mo trang chu de trinh bay dashboard va bo loc.</li>
+          <li>Mo chi tiet de cho thay giao dien CRUD day du.</li>
+          <li>Su dung Postman de test GET, POST, PUT, DELETE.</li>
+          <li>Cho thay du lieu duoc luu trong file JSON.</li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+</main>
+
+<script>
+  document.getElementById('deleteBtn').addEventListener('click', async () => {
+    const accepted = window.confirm('Ban co chac chan muon xoa deadline nay khong?');
+    if (!accepted) return;
+
+    const response = await fetch('/api/deadlines/<%= deadline.id %>', { method: 'DELETE' });
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.message || 'Xoa that bai');
+      return;
+    }
+
+    window.location.href = '/';
+  });
+</script>
+
+<%- include('../layouts/footer') %>

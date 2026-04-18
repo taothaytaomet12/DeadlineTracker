@@ -1,0 +1,39 @@
+<%- include('../layouts/header', { title }) %>
+
+<main class="max-w-5xl mx-auto px-4 py-8">
+  <section class="bg-white rounded-[32px] p-8 shadow-sm border border-slate-200 space-y-6">
+    <div>
+      <p class="text-sm uppercase tracking-[0.25em] text-slate-400">Giới thiệu dự án</p>
+      <h1 class="mt-3 text-4xl font-black text-slate-900">Deadline Tracker - Hệ thống quản lý deadline</h1>
+      <p class="mt-4 text-slate-600 leading-8">
+        <%= message || 'Deadline Tracker là ứng dụng hỗ trợ quản lý công việc theo thời hạn hoàn thành, mức độ ưu tiên và trạng thái xử lý. Hệ thống được xây dựng để phục vụ bài tập môn học và hỗ trợ kiểm thử API CRUD bằng Postman.' %>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="rounded-3xl bg-slate-50 p-6">
+        <h2 class="text-2xl font-bold text-slate-900">Chức năng chính</h2>
+        <ul class="mt-4 space-y-3 text-slate-600 list-disc pl-5 leading-7">
+          <li>Hiển thị danh sách deadline theo hạn chót và mức độ ưu tiên.</li>
+          <li>Thêm, chỉnh sửa, xem chi tiết và xóa công việc.</li>
+          <li>Lọc dữ liệu theo trạng thái, mức độ ưu tiên và từ khóa tìm kiếm.</li>
+          <li>Thống kê nhanh số lượng công việc đang xử lý, đã hoàn thành và quá hạn.</li>
+          <li>Cung cấp đầy đủ API CRUD để kiểm thử bằng Postman.</li>
+        </ul>
+      </div>
+
+      <div class="rounded-3xl bg-slate-50 p-6">
+        <h2 class="text-2xl font-bold text-slate-900">Công nghệ sử dụng</h2>
+        <ul class="mt-4 space-y-3 text-slate-600 list-disc pl-5 leading-7">
+          <li>Node.js và Express để xây dựng backend.</li>
+          <li>EJS template engine để render giao diện.</li>
+          <li>Tailwind CSS để thiết kế giao diện.</li>
+          <li>JSON Database để lưu trữ dữ liệu demo.</li>
+          <li>Postman để kiểm thử các API CRUD.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../layouts/footer') %>

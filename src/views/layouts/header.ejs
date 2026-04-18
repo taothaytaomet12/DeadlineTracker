@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || 'Deadline Tracker' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <header class="sticky top-0 z-30 border-b border-white/60 bg-white/80 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <a href="/" class="text-2xl font-extrabold text-slate-900 tracking-tight">Deadline Tracker</a>
+        <p class="text-sm text-slate-500">Ứng dụng quản lý deadline hỗ trợ theo dõi tiến độ công việc, cập nhật trạng thái và kiểm thử API bằng Postman.</p>
+      </div>
+      <nav class="flex flex-wrap gap-3 text-sm font-semibold">
+        <a href="/" class="px-4 py-2 rounded-xl bg-slate-900 text-white shadow-sm">Trang chủ</a>
+        <a href="/deadlines/new" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50">Thêm deadline</a>
+        <a href="/about" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50">Giới thiệu</a>
+        <a href="/api/deadlines" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50">API JSON</a>
+      </nav>
+    </div>
+  </header>
